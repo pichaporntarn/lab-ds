@@ -1,0 +1,22 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+import contract from "../../../../src/components/button/button.contract.json";
+import tokens from "../../../../src/components/button/button.tokens.json";
+import * as Stories from "../button.stories";
+
+<Meta of={Stories} name="Contract" />
+
+{/* Shows the JSON files as they are. Edit the files in src/components/button/, not this page. */}
+
+# Button · Contract
+
+## Component contract
+
+`src/components/button/button.contract.json`
+
+<Source language="json" code={JSON.stringify(contract, null, 2)} dark />
+
+## Token contract
+
+`src/components/button/button.tokens.json`
+
+<Source language="json" code={JSON.stringify(tokens, null, 2)} dark />
