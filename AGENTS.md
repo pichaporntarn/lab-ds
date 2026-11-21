@@ -105,6 +105,10 @@ Tokens in `theme.css` are copied from `week-1-lab`'s `src/app/globals.css` and f
 
 Fonts are consumer-provided: `--font-sans`, `--font-heading` and `--font-geist-mono` are set by the app (with `next/font` in the root layout), and the library only maps them to `font-sans`, `font-heading` and `font-mono`.
 
+## Component docs
+
+Before building or reviewing UI, read the `.md` doc beside each component in `src/components/<name>/` (for example `src/components/button/Button.md`). Use only the props, variants and tokens listed there. If something you need is not documented, stop and ask.
+
 ## Conventions
 
 - **Adding a component from shadcn:** use `pnpm dlx shadcn@latest add <name>` (with `components.json` pointed at `src/`) or copy from the shadcn source, then adapt it to the component styling rules above:
