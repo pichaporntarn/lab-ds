@@ -105,7 +105,7 @@ apps/storybook/             # private workspace app, never published
 
 Tokens in `theme.css` are copied from `week-1-lab`'s `src/app/globals.css` and follow shadcn's semantic naming (`--background`, `--primary`, `--success`, `--product-surface`, `--radius`, ...), mapped to Tailwind with `@theme inline`. Radius utilities all derive from `--radius`. Dark mode is a `.dark` class on an ancestor. Components only use semantic utilities (`bg-primary`, `text-muted-foreground`), never raw palette colors (`bg-blue-500`), so consumers can re-theme by overriding variables.
 
-Fonts are consumer-provided: `--font-sans`, `--font-heading` and `--font-geist-mono` are set by the app (with `next/font` in the root layout), and the library only maps them to `font-sans`, `font-heading` and `font-mono`.
+Fonts are consumer-loaded, with defaults: **Inter** for body text (`font-sans`) and **Poppins** for headings (`font-heading`). The library never bundles font files. The app loads them, preferably with `next/font` setting `--font-sans` and `--font-heading` in the root layout (`--font-geist-mono` for `font-mono`). `theme.css` maps each utility to `var(--font-*, <default family>, <system fallback>)`, so an app variable always wins and an app that sets none still names Inter and Poppins. Storybook loads both families from Google Fonts in `apps/storybook/.storybook/preview-head.html` and leaves the variables unset.
 
 ## Component docs
 

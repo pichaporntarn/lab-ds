@@ -1,0 +1,76 @@
+/* Imported by src/styles/index.css, which supplies the theme, variants and layer order. */
+
+/* Rules live in the components layer so utilities passed through className always win. */
+@layer components {
+  .ui-navigation-menu {
+    @apply relative flex max-w-max flex-1 items-center justify-center;
+  }
+
+  .ui-navigation-menu-list {
+    @apply flex flex-1 list-none items-center justify-center gap-0;
+  }
+
+  .ui-navigation-menu-item {
+    @apply relative;
+  }
+
+  /* Links come before the trigger so a link given .ui-navigation-menu-trigger takes the trigger look. */
+  .ui-navigation-menu-link {
+    @apply flex items-center gap-1.5 rounded-3xl p-3 text-sm transition-all outline-none;
+    @apply hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1;
+    @apply data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted;
+    @apply [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  /* Links inside the dropdown panel: smaller corners, focus shown by the fill only. */
+  :where(.ui-navigation-menu-content) .ui-navigation-menu-link {
+    @apply rounded-2xl focus:ring-0 focus:outline-none;
+  }
+
+  .ui-navigation-menu-trigger {
+    @apply inline-flex h-9 w-max items-center justify-center rounded-3xl px-4.5 py-2.5 text-sm font-medium transition-all outline-none;
+    @apply hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-1;
+    @apply disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50;
+    @apply data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted;
+  }
+
+  .ui-navigation-menu-trigger-icon {
+    @apply relative top-px ml-1 size-3 transition duration-300;
+  }
+
+  .ui-navigation-menu-trigger:where([data-popup-open]) .ui-navigation-menu-trigger-icon {
+    @apply rotate-180;
+  }
+
+  .ui-navigation-menu-content {
+    @apply h-full w-auto p-2.5 pr-3 transition-[opacity,transform,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)];
+    @apply data-ending-style:opacity-0 data-starting-style:opacity-0;
+  }
+
+  /* Slide the panel in from the side of the previously open trigger. */
+  .ui-navigation-menu-content:where([data-starting-style][data-activation-direction="left"]),
+  .ui-navigation-menu-content:where([data-ending-style][data-activation-direction="right"]) {
+    @apply -translate-x-1/2;
+  }
+
+  .ui-navigation-menu-content:where([data-starting-style][data-activation-direction="right"]),
+  .ui-navigation-menu-content:where([data-ending-style][data-activation-direction="left"]) {
+    @apply translate-x-1/2;
+  }
+
+  .ui-navigation-menu-positioner {
+    @apply isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)];
+    @apply data-instant:transition-none;
+    @apply data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0;
+  }
+
+  .ui-navigation-menu-popup {
+    @apply relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-3xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none dark:ring-foreground/10;
+    @apply data-starting-style:scale-90 data-starting-style:opacity-0;
+    @apply data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150;
+  }
+
+  .ui-navigation-menu-viewport {
+    @apply relative size-full overflow-hidden;
+  }
+}

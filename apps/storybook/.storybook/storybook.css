@@ -6,9 +6,8 @@
 @import "../../../src/styles/index.css";
 @source "../stories";
 
-/* Fonts are consumer-provided (next/font in real apps); Storybook uses system fonts. */
-:root {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --font-geist-mono: ui-monospace, monospace;
-}
+/*
+ * Fonts: real apps load them with next/font and set --font-sans / --font-heading.
+ * Storybook loads the default families (Inter, Poppins) in preview-head.html and
+ * leaves the variables unset, so the theme.css fallbacks apply, as in an app that sets none.
+ */

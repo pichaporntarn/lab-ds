@@ -50,7 +50,7 @@ The card fills the width of its container; the image area is always square.
 | `--product-surface`  | Square background behind the image     |
 | `--foreground`       | Name and price text                    |
 | `--muted-foreground` | Brand text                             |
-| `--font-heading`     | Name font                              |
+| `--font-heading`     | Name font (Poppins by default)         |
 | `--radius`           | Image area corners (2.6 ×, about 36px) |
 
 The image is fitted inside the square without cropping (`object-contain`), so product shots with transparent or plain backgrounds look best.

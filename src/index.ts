@@ -28,6 +28,15 @@ export {
 export { Input } from "./components/input";
 export { Label } from "./components/label";
 export {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuPositioner,
+  NavigationMenuTrigger,
+} from "./components/navigation-menu";
+export {
   ProductCard,
   type ProductCardProps,
   type ProductCardSize,

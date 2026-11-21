@@ -91,7 +91,7 @@ Colors are semantic tokens from the theme; changing a token re-themes every butt
 | `--ring`                 | Keyboard focus border and ring (ring at 30%)                                                                         |
 | `--radius`               | Corner radius: 2.6 × `--radius`, which makes the button a pill at every size                                         |
 
-Text is 14px medium weight (12px at `xs`) in the surrounding font, which is the app's `--font-sans` by default.
+Text is 14px medium weight (12px at `xs`) in the surrounding font, which is the app's `--font-sans` (Inter by default).
 
 ## Example
 

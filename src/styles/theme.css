@@ -4,16 +4,19 @@
  * (bg-primary, text-muted-foreground). Consumers re-theme by overriding these
  * variables. Renaming a token is a breaking change.
  *
- * Fonts are not loaded here: --font-sans, --font-heading and --font-geist-mono
- * are set by the consuming app (next/font in the Next.js root layout).
+ * Fonts are not loaded here. The defaults are Inter (body) and Poppins (headings):
+ * the consuming app loads them, ideally with next/font setting --font-sans and
+ * --font-heading. If the app sets neither, the family names below are used and
+ * the browser falls back to system fonts unless those families are loaded.
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-heading);
+  /* App-provided variables win; the fallbacks name the default families (Inter body, Poppins headings). */
+  --font-sans: var(--font-sans, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+  --font-heading: var(--font-heading, "Poppins", ui-sans-serif, system-ui, sans-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

@@ -43,13 +43,13 @@ Colors and radius are CSS variables using shadcn/ui's semantic names (`--primary
 
 Dark mode is enabled by a `.dark` class on an ancestor element (e.g. `<html class="dark">`).
 
-Fonts are not bundled. Set `--font-sans`, `--font-heading` and `--font-geist-mono` in your app, for example with `next/font`:
+The default fonts are **Inter** for body text and **Poppins** for headings. Font files are not bundled: load them in your app and set `--font-sans`, `--font-heading` and `--font-geist-mono`, for example with `next/font`:
 
 ```tsx
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Poppins } from "next/font/google";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const heading = Geist({ subsets: ["latin"], variable: "--font-heading" });
+const heading = Poppins({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-heading" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 // <html className={`${sans.variable} ${heading.variable} ${mono.variable}`}>

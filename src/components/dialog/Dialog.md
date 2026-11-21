@@ -120,7 +120,7 @@ Each color token has light and dark values; changing a token re-themes every dia
 | `--muted-foreground`   | Description text                                                               |
 | `--secondary`          | Fill behind the × close button                                                 |
 | `--radius`             | Corner radius (2.6 × `--radius`)                                               |
-| `--font-heading`       | Title font                                                                     |
+| `--font-heading`       | Title font (Poppins by default)                                                |
 
 The backdrop uses plain black at 30%, not a theme token, so it doesn't change with the theme. TODO: confirm whether it should be tokenized.
 
