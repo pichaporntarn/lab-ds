@@ -60,6 +60,7 @@ src/
     <name>.tsx             # markup and typed props; no Tailwind classes, no CSS import
     <name>.css             # all styling, written with @apply; imported by styles/index.css
     <name>.test.tsx
+    <Name>.md              # usage guidelines (see "Component docs"); shown in Storybook, not shipped
     index.ts
   styles/
     index.css              # entry for dist/styles.css: Tailwind, shadcn variants, theme, component CSS, base layer
@@ -69,6 +70,7 @@ apps/storybook/             # private workspace app, never published
   .storybook/main.ts       # aliases @your-scope/lab-ds to src/index.ts so edits hot-reload without a build
   .storybook/storybook.css # imports src/styles/index.css and adds @source for the stories
   stories/<name>.stories.tsx
+  stories/guidelines/<name>.mdx  # renders src/components/<name>/<Name>.md as a "Guidelines" docs page
 ```
 
 `src/components/button/` is the reference component. Copy its file layout, data-attribute pattern, test style and story style (`apps/storybook/stories/button.stories.tsx`) for new components.
@@ -109,6 +111,8 @@ Fonts are consumer-provided: `--font-sans`, `--font-heading` and `--font-geist-m
 
 Before building or reviewing UI, read the `.md` doc beside each component in `src/components/<name>/` (for example `src/components/button/Button.md`). Use only the props, variants and tokens listed there. If something you need is not documented, stop and ask.
 
+The `.md` file is the only source of truth. Storybook shows each one as a **Guidelines** page under its component (`Components/<Name>/Guidelines`). The page is a small MDX file in `apps/storybook/stories/guidelines/<name>.mdx` that imports the `.md` with `?raw` and renders it with the docs `Markdown` block. Edit the `.md`, never the MDX. A component with a stories file attaches its page with `<Meta of={Stories} name="Guidelines" />`; one without uses `<Meta title="Components/<Name>/Guidelines" />`.
+
 ## Conventions
 
 - **Adding a component from shadcn:** use `pnpm dlx shadcn@latest add <name>` (with `components.json` pointed at `src/`) or copy from the shadcn source, then adapt it to the component styling rules above:
@@ -116,6 +120,7 @@ Before building or reviewing UI, read the `.md` doc beside each component in `sr
   - Move its Tailwind classes into `<name>.css` and add the `@import` line to `src/styles/index.css`.
   - Move it into `src/components/<name>/`, add `"use client"` if needed, and export it from `src/index.ts`.
   - Add a test, and a story in `apps/storybook/stories/<name>.stories.tsx`. Stories import from `@your-scope/lab-ds`, like a consumer, and cover every prop and state (see the Button story).
+  - Write `src/components/<name>/<Name>.md` (copy the sections of `Button.md`; mark undecided team rules as `TODO`) and add its Guidelines page in `apps/storybook/stories/guidelines/<name>.mdx`.
 - Add `data-slot="<name>"` on the root and spread `...props` onto it. Merge `className` with `cn("ui-<name>", className)` so consumer classes apply (the Button test checks this).
 - Export each component's props, size and variant types (`ButtonProps`, `ButtonSize`, `ButtonVariant`) alongside it.
 - Removing or renaming anything exported from `src/index.ts`, or changing a token name, is a **breaking change** (major version).
