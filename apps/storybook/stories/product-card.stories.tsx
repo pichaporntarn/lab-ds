@@ -1,37 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProductCard, type ProductCardSize } from "@your-scope/lab-ds";
+import { useArgs } from "storybook/preview-api";
 import { expect, within } from "storybook/test";
+
+import { datasets, demoProducts, type Dataset } from "./fixtures/product-card";
 
 // Keep in sync with ProductCardSize in src/components/product-card/product-card.tsx.
 const sizes = ["default", "sm"] as const satisfies readonly ProductCardSize[];
 
-// Local SVG product shots so stories don't depend on the network.
-const shot = (color: string, shape: "shirt" | "mug" | "bag") => {
-  const paths = {
-    shirt: "M22 10 L32 16 L42 10 L54 18 L48 28 L44 26 L44 54 L20 54 L20 26 L16 28 L10 18 Z",
-    mug: "M16 18 H42 V48 Q42 54 36 54 H22 Q16 54 16 48 Z M42 24 H48 Q54 24 54 32 Q54 40 48 40 H42 V35 H47 Q49 35 49 32 Q49 29 47 29 H42 Z",
-    bag: "M14 24 H50 L46 56 H18 Z M24 24 V18 Q24 10 32 10 Q40 10 40 18 V24 H36 V18 Q36 14 32 14 Q28 14 28 18 V24 Z",
-  };
-  return `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="${paths[shape]}" fill="${color}" fill-rule="evenodd"/></svg>`,
-  )}`;
-};
-
-const products = [
-  {
-    image: shot("#c2410c", "shirt"),
-    productName: "Linen shirt",
-    brandName: "Studio Ploy",
-    price: 1290,
-  },
-  {
-    image: shot("#0f766e", "mug"),
-    productName: "Stoneware mug",
-    brandName: "Baan Clay",
-    price: 450,
-  },
-  { image: shot("#4338ca", "bag"), productName: "Canvas tote", brandName: "Kan & Co.", price: 890 },
-];
+const products = demoProducts;
 
 const meta = {
   title: "Components/ProductCard",
@@ -100,13 +77,14 @@ export const Grid: Story = {
   ),
 };
 
-/** Not clickable by itself: wrap it in a link to make the whole card go to the product page. */
+/**
+ * Not clickable by itself: wrap it in a link to make the whole card go to the product page.
+ * Inside a link the image square shows hover, press and keyboard focus; give the link
+ * `outline-none` so the browser's own focus outline doesn't double up.
+ */
 export const AsLink: Story = {
   render: (args) => (
-    <a
-      href="#product"
-      className="block w-64 rounded-4xl outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
-    >
+    <a href="#product" className="block w-64 outline-none">
       <ProductCard {...args} />
     </a>
   ),
@@ -133,5 +111,80 @@ export const CustomAlt: Story = {
     await expect(
       within(canvasElement).getByRole("img", { name: "Rust-colored linen shirt, short sleeves" }),
     ).toBeVisible();
+  },
+};
+
+// ---------- Stress test (dev only: Storybook is never published) ----------
+
+const datasetLabels: Record<Dataset, string> = {
+  demo: "Demo data",
+  worst: "Worst case",
+  one: "One",
+};
+
+type StressArgs = { dataset: Dataset; size: ProductCardSize };
+
+/**
+ * The same grid as `Grid`, fed demo or worst-case data from
+ * `fixtures/product-card.ts`. The dataset is a story arg, so it stays in the
+ * URL (`&args=dataset:worst`) across reloads.
+ */
+export const StressTest: StoryObj<Meta<StressArgs>> = {
+  args: { dataset: "worst", size: "default" },
+  argTypes: {
+    dataset: { control: "inline-radio", options: Object.keys(datasets) },
+    size: { control: "inline-radio", options: sizes },
+  },
+  parameters: { controls: { include: ["dataset", "size"] } },
+  render: function Render({ dataset, size }) {
+    const [, updateArgs] = useArgs<StressArgs>();
+    return (
+      <>
+        <div className="grid max-w-3xl grid-cols-2 gap-6 pb-20 md:grid-cols-3">
+          {datasets[dataset].map((p, i) => (
+            <ProductCard key={i} {...p} size={size} />
+          ))}
+        </div>
+        <div
+          role="radiogroup"
+          aria-label="Data"
+          style={{
+            position: "fixed",
+            bottom: 16,
+            left: "50%",
+            transform: "translateX(-50%)",
+            display: "flex",
+            gap: 2,
+            padding: 3,
+            borderRadius: 999,
+            background: "#e5e5e5",
+            font: "500 12px/1 system-ui, sans-serif",
+            zIndex: 50,
+          }}
+        >
+          {(Object.keys(datasets) as Dataset[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={dataset === key}
+              onClick={() => updateArgs({ dataset: key })}
+              style={{
+                padding: "7px 12px",
+                whiteSpace: "nowrap",
+                border: 0,
+                borderRadius: 999,
+                cursor: "pointer",
+                color: "#171717",
+                background: dataset === key ? "#fff" : "transparent",
+                boxShadow: dataset === key ? "0 1px 2px rgb(0 0 0 / 0.15)" : "none",
+              }}
+            >
+              {datasetLabels[key]}
+            </button>
+          ))}
+        </div>
+      </>
+    );
   },
 };

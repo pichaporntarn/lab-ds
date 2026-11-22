@@ -37,29 +37,37 @@ Components that need the browser are already marked `"use client"`, so they can 
 
 The library names its default families but never bundles font files. Load them in the app, ideally with `next/font`, and set the CSS variables the theme reads:
 
-| Variable            | Utility        | Default family                    |
-| ------------------- | -------------- | --------------------------------- |
-| `--font-sans`       | `font-sans`    | Inter (body text, all components) |
-| `--font-heading`    | `font-heading` | Poppins (headings)                |
-| `--font-geist-mono` | `font-mono`    | system monospace                  |
+| Variable            | Utility           | Default family                    |
+| ------------------- | ----------------- | --------------------------------- |
+| `--font-sans`       | `font-sans`       | Inter (body text, all components) |
+| `--font-heading`    | `font-heading`    | Poppins (headings)                |
+| `--font-thai`       | both of the above | IBM Plex Sans Thai (Thai text)    |
+| `--font-geist-mono` | `font-mono`       | system monospace                  |
+
+Inter and Poppins have no Thai glyphs. Both stacks list `--font-thai` next, so Thai text renders in IBM Plex Sans Thai while Latin text keeps Inter or Poppins.
 
 ```tsx
 // app/layout.tsx
-import { Inter, Poppins } from "next/font/google";
+import { IBM_Plex_Sans_Thai, Inter, Poppins } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-heading" });
+const thai = IBM_Plex_Sans_Thai({
+  subsets: ["thai"],
+  weight: ["400", "500", "600"],
+  variable: "--font-thai",
+});
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${thai.variable}`}>
       <body>{children}</body>
     </html>
   );
 }
 ```
 
-If the app sets none of these variables, the theme still names Inter and Poppins, and the browser falls back to system fonts unless those families are loaded some other way.
+If the app sets none of these variables, the theme still names Inter, Poppins and IBM Plex Sans Thai, and the browser falls back to system fonts unless those families are loaded some other way.
 
 ## 4. Dark mode
 
