@@ -35,8 +35,34 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Every prop is wired to a control. */
-export const Playground: Story = {};
+type PlaygroundArgs = React.ComponentProps<typeof ProductCard> & { wrapInLink: boolean };
+
+/**
+ * Every prop is wired to a control. `Wrap in link` is story-only (not a ProductCard prop):
+ * it puts the card in a link so you can see its hover, press and focus states.
+ */
+export const Playground: StoryObj<Meta<PlaygroundArgs>> = {
+  args: { wrapInLink: false },
+  argTypes: {
+    wrapInLink: {
+      name: "Wrap in link",
+      control: "boolean",
+      description:
+        'Story only: wraps the card in `<a className="outline-none">` to show link states.',
+      table: { category: "Story" },
+    },
+  },
+  render: ({ wrapInLink, ...args }) =>
+    wrapInLink ? (
+      <a href="#product" className="block w-64 outline-none">
+        <ProductCard {...args} />
+      </a>
+    ) : (
+      <div className="w-64">
+        <ProductCard {...args} />
+      </div>
+    ),
+};
 
 // ---------- Props ----------
 
