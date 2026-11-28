@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=30-394
-// source=src/components/dialog/dialog.tsx
+// source=packages/ui/src/components/dialog/dialog.tsx
 // component=Dialog
 import figma from "figma";
 const instance = figma.selectedInstance;

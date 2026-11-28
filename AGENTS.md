@@ -15,7 +15,7 @@ The primary consumers are **Next.js App Router** apps, so every published module
 
 ## Stack
 
-- **pnpm**, version pinned by `packageManager` in `package.json` (the library is the workspace root package; `apps/*` holds private, unpublished apps such as `apps/storybook`). Dependency build scripts are blocked unless listed under `allowBuilds` in `pnpm-workspace.yaml` (currently `esbuild`, `@parcel/watcher`).
+- **pnpm**, version pinned by `packageManager` in `package.json` (the published library lives in `packages/ui`; the root `package.json` is a private workspace root that holds lint/format tooling and declares `workspaces` for npm; `apps/*` holds private, unpublished apps such as `apps/storybook`). Workspaces are listed in both `pnpm-workspace.yaml` (for pnpm) and the root `workspaces` field (so `npm publish -w packages/ui` works). Dependency build scripts are blocked unless listed under `allowBuilds` in `pnpm-workspace.yaml` (currently `esbuild`, `@parcel/watcher`).
 - **React** as a peer (`^18 || ^19`) + **TypeScript** (strict). TS is pinned to `~6.0` because `typescript-eslint` doesn't support newer versions yet. Don't bump it past what `typescript-eslint` allows.
 - **Tailwind CSS v4**, CSS-first config (`@theme` in CSS, no `tailwind.config.js`)
 - **tsup** for the JS build (ESM + CJS + `.d.ts`/`.d.cts`)
@@ -26,6 +26,8 @@ The primary consumers are **Next.js App Router** apps, so every published module
 
 ## Commands
 
+Run these from the repo root. `build`, `typecheck` and `test` forward to `packages/ui` with `pnpm --filter @tarnpcp/ui`.
+
 ```bash
 pnpm install
 pnpm storybook          # dev: Storybook (apps/storybook) on http://localhost:6006
@@ -35,8 +37,8 @@ pnpm lint               # eslint .
 pnpm format             # prettier --write .
 pnpm test               # vitest run
 pnpm test:watch         # vitest
-pnpm vitest run src/components/button/button.test.tsx   # single file
-pnpm vitest run -t "applies variant and size"            # single test by name
+pnpm --filter @tarnpcp/ui exec vitest run src/components/button/button.test.tsx   # single file
+pnpm --filter @tarnpcp/ui exec vitest run -t "applies variant and size"            # single test by name
 pnpm build-storybook    # static Storybook into apps/storybook/storybook-static/
 pnpm test:storybook     # run every story as a headless Chromium test (play functions, a11y)
 ```
@@ -44,16 +46,25 @@ pnpm test:storybook     # run every story as a headless Chromium test (play func
 Release (manual, from a clean `main`). `prepublishOnly` runs lint, typecheck, test and build automatically:
 
 ```bash
-pnpm build && pnpm pack --dry-run   # check exactly which files ship (dist/, package.json, README.md, LICENSE)
-npm version <patch|minor|major>
-pnpm publish
+npm publish -w packages/ui --dry-run            # builds, then lists exactly which files ship (dist/, package.json, README.md, LICENSE)
+npm version <patch|minor|major> -w packages/ui  # bumps packages/ui/package.json only; commit and tag it yourself
+npm publish -w packages/ui
 git push --follow-tags
 ```
 
 ## Architecture
 
+Paths in the rest of this file that start with `src/`, `dist/` or a config file name (`tsup.config.ts`, `components.json`, ...) are relative to `packages/ui/`.
+
 ```
-src/
+package.json               # private workspace root: lint/format tooling, workspaces, forwarding scripts
+tsconfig.base.json         # shared compiler options, extended by packages/ui and apps/storybook
+packages/ui/               # @tarnpcp/ui, the published package
+  package.json             # name, version, exports, dependencies, build scripts
+  README.md, LICENSE       # shipped to npm
+  tsup.config.ts, vitest.config.ts, tsconfig.json, components.json
+  dist/                    # build output (gitignored)
+src/                       # = packages/ui/src/
   index.ts                 # public API: the only JS entry. Every export here is a semver commitment
   lib/utils.ts             # cn() = clsx + tailwind-merge
   components/<name>/
@@ -67,10 +78,10 @@ src/
     theme.css              # design tokens: CSS variables + @theme mapping, light/dark
   test/setup.ts            # jest-dom matchers; excluded from the build
 apps/storybook/             # private workspace app, never published
-  .storybook/main.ts       # aliases @tarnpcp/ui to src/index.ts so edits hot-reload without a build
-  .storybook/storybook.css # imports src/styles/index.css and adds @source for the stories
+  .storybook/main.ts       # aliases @tarnpcp/ui to packages/ui/src/index.ts so edits hot-reload without a build
+  .storybook/storybook.css # imports packages/ui/src/styles/index.css and adds @source for the stories
   stories/<name>.stories.tsx
-  stories/guidelines/<name>.mdx  # renders src/components/<name>/<Name>.md as a "Guidelines" docs page
+  stories/guidelines/<name>.mdx  # renders packages/ui/src/components/<name>/<Name>.md as a "Guidelines" docs page
 ```
 
 `src/components/button/` is the reference component. Copy its file layout, data-attribute pattern, test style and story style (`apps/storybook/stories/button.stories.tsx`) for new components.
@@ -109,7 +120,7 @@ Fonts are consumer-loaded, with defaults: **Inter** for body text (`font-sans`) 
 
 ## Component docs
 
-Before building or reviewing UI, read the `.md` doc beside each component in `src/components/<name>/` (for example `src/components/button/Button.md`). Use only the props, variants and tokens listed there. If something you need is not documented, stop and ask.
+Before building or reviewing UI, read the `.md` doc beside each component in `packages/ui/src/components/<name>/` (for example `packages/ui/src/components/button/Button.md`). Use only the props, variants and tokens listed there. If something you need is not documented, stop and ask.
 
 The `.md` file is the only source of truth. Storybook shows each one as a **Guidelines** page under its component (`Components/<Name>/Guidelines`). The page is a small MDX file in `apps/storybook/stories/guidelines/<name>.mdx` that imports the `.md` with `?raw` and renders it with the docs `Markdown` block. Edit the `.md`, never the MDX. A component with a stories file attaches its page with `<Meta of={Stories} name="Guidelines" />`; one without uses `<Meta title="Components/<Name>/Guidelines" />`.
 
@@ -117,8 +128,8 @@ The `.md` file is the only source of truth. Storybook shows each one as a **Guid
 
 ## Conventions
 
-- **Adding a component from shadcn:** use `pnpm dlx shadcn@latest add <name>` (with `components.json` pointed at `src/`) or copy from the shadcn source, then adapt it to the component styling rules above:
-  - Rewrite `@/` path aliases to **relative imports**. tsup doesn't rewrite TS path aliases, so they break in the published output. (The `@/*` path in `tsconfig.json` exists only so the shadcn CLI knows where to write files. ESLint rejects `@/` imports.)
+- **Adding a component from shadcn:** use `pnpm dlx shadcn@latest add <name>` (run from `packages/ui`, where `components.json` points at `src/`) or copy from the shadcn source, then adapt it to the component styling rules above:
+  - Rewrite `@/` path aliases to **relative imports**. tsup doesn't rewrite TS path aliases, so they break in the published output. (The `@/*` path in `packages/ui/tsconfig.json` exists only so the shadcn CLI knows where to write files. ESLint rejects `@/` imports.)
   - Move its Tailwind classes into `<name>.css` and add the `@import` line to `src/styles/index.css`.
   - Move it into `src/components/<name>/`, add `"use client"` if needed, and export it from `src/index.ts`.
   - Add a test, and a story in `apps/storybook/stories/<name>.stories.tsx`. Stories import from `@tarnpcp/ui`, like a consumer, and cover every prop and state (see the Button story).

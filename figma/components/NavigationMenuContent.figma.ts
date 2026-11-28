@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=41-42
-// source=src/components/navigation-menu/navigation-menu.tsx
+// source=packages/ui/src/components/navigation-menu/navigation-menu.tsx
 // component=NavigationMenuContent
 import figma from "figma";
 const instance = figma.selectedInstance;

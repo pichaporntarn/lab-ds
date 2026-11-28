@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Label, Switch, type SwitchSize } from "@tarnpcp/ui";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-// Keep in sync with SwitchSize in src/components/switch/switch.tsx.
+// Keep in sync with SwitchSize in packages/ui/src/components/switch/switch.tsx.
 const sizes = ["sm", "default"] as const satisfies readonly SwitchSize[];
 
 const meta = {

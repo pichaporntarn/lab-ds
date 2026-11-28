@@ -20,7 +20,7 @@ Review UI changes against the checklist below and report a verdict per item. Thi
 ## 2. Load the rules
 
 - Read `AGENTS.md`, sections "Component styling", "Theming" and "Conventions".
-- For each component from step 1, read `src/components/<name>/<Name>.md` in full. Its "Props and variants", "When to use", "When not to use" and "Tokens used" sections are the rules.
+- For each component from step 1, read `packages/ui/src/components/<name>/<Name>.md` in full. Its "Props and variants", "When to use", "When not to use" and "Tokens used" sections are the rules.
 
 **Done when** every component in the change set has its doc read, or is noted as having no doc.
 
@@ -38,7 +38,7 @@ Every prop, `variant`, `size` and state passed to a library component appears in
 
 ### Follows our do/don't
 
-Each use matches the doc's "When to use" and avoids every "When not to use" case (Button for an on/off setting, Badge with a click handler). For component source, also check AGENTS.md's conventions: `data-slot`, `cn("ui-<name>", className)`, namespaced `.ui-*` classes, rules inside `@layer components`, `"use client"` placement, relative imports, and an `@import` line in `src/styles/index.css` for new component CSS.
+Each use matches the doc's "When to use" and avoids every "When not to use" case (Button for an on/off setting, Badge with a click handler). For component source, also check AGENTS.md's conventions: `data-slot`, `cn("ui-<name>", className)`, namespaced `.ui-*` classes, rules inside `@layer components`, `"use client"` placement, relative imports, and an `@import` line in `packages/ui/src/styles/index.css` for new component CSS.
 
 ### Verdicts
 
@@ -55,7 +55,7 @@ Each use matches the doc's "When to use" and avoids every "When not to use" case
 
 | Item                 | Verdict      | Evidence                                   |
 | -------------------- | ------------ | ------------------------------------------ |
-| Tokens only          | fail         | src/components/x/x.css:12 `bg-blue-500`    |
+| Tokens only          | fail         | packages/ui/src/components/x/x.css:12 `bg-blue-500`    |
 | Only documented props| pass         | apps/storybook/stories/x.stories.tsx:8–40  |
 | Follows our do/don't | can't check  | Select.md marks the rule TODO              |
 

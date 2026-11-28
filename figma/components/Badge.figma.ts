@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=24-436
-// source=src/components/badge/badge.tsx
+// source=packages/ui/src/components/badge/badge.tsx
 // component=Badge
 import figma from "figma";
 const instance = figma.selectedInstance;

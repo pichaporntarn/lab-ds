@@ -3,7 +3,7 @@
  * app's stories so layout utilities used only in stories (flex, gap-3, ...) get
  * generated here without leaking into the shipped CSS.
  */
-@import "../../../src/styles/index.css";
+@import "../../../packages/ui/src/styles/index.css";
 @source "../stories";
 
 /*

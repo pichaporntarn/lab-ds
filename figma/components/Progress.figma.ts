@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=27-424
-// source=src/components/progress/progress.tsx
+// source=packages/ui/src/components/progress/progress.tsx
 // component=Progress
 import figma from "figma";
 const instance = figma.selectedInstance;

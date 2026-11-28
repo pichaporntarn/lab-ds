@@ -12,7 +12,7 @@ import {
 } from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 
-// Keep in sync with AvatarSize in src/components/avatar/avatar.tsx.
+// Keep in sync with AvatarSize in packages/ui/src/components/avatar/avatar.tsx.
 const sizes = ["sm", "default", "lg"] as const satisfies readonly AvatarSize[];
 
 // Local SVG portraits so stories don't depend on the network.

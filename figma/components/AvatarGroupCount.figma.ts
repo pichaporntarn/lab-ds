@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=23-456
-// source=src/components/avatar/avatar.tsx
+// source=packages/ui/src/components/avatar/avatar.tsx
 // component=AvatarGroupCount
 import figma from "figma";
 const instance = figma.selectedInstance;

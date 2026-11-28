@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=26-426
-// source=src/components/switch/switch.tsx
+// source=packages/ui/src/components/switch/switch.tsx
 // component=Switch
 import figma from "figma";
 const instance = figma.selectedInstance;

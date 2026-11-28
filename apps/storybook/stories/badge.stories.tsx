@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge, type BadgeVariant } from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 
-// Keep in sync with BadgeVariant in src/components/badge/badge.tsx.
+// Keep in sync with BadgeVariant in packages/ui/src/components/badge/badge.tsx.
 const variants = [
   "default",
   "secondary",

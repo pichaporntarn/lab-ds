@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=23-449
-// source=src/components/avatar/avatar.tsx
+// source=packages/ui/src/components/avatar/avatar.tsx
 // component=Avatar
 import figma from "figma";
 const instance = figma.selectedInstance;
@@ -24,9 +24,7 @@ export default {
       : ""
   }
 </Avatar>`,
-  imports: [
-    'import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@tarnpcp/ui"',
-  ],
+  imports: ['import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@tarnpcp/ui"'],
   id: "avatar",
   metadata: { nestable: true },
 };

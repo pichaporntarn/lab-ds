@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=25-534
-// source=src/components/label/label.tsx
+// source=packages/ui/src/components/label/label.tsx
 // component=Label
 import figma from "figma";
 const instance = figma.selectedInstance;

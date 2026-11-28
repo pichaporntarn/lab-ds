@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 /*
  * Blocks for the Foundations docs pages. They take the raw text of
- * src/styles/theme.css (imported with ?raw in the MDX) and read the token names
+ * packages/ui/src/styles/theme.css (imported with ?raw in the MDX) and read the token names
  * and values from it, so the pages never hold a second copy of the theme.
  * Swatches paint with the live CSS variables from the library stylesheet.
  */

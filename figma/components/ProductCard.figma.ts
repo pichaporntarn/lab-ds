@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/bDLB7ejWUOgxOisXomMIow/Lab?node-id=28-420
-// source=src/components/product-card/product-card.tsx
+// source=packages/ui/src/components/product-card/product-card.tsx
 // component=ProductCard
 import figma from "figma";
 const instance = figma.selectedInstance;

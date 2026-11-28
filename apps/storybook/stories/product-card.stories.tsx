@@ -5,7 +5,7 @@ import { expect, within } from "storybook/test";
 
 import { datasets, demoProducts, type Dataset } from "./fixtures/product-card";
 
-// Keep in sync with ProductCardSize in src/components/product-card/product-card.tsx.
+// Keep in sync with ProductCardSize in packages/ui/src/components/product-card/product-card.tsx.
 const sizes = ["default", "sm"] as const satisfies readonly ProductCardSize[];
 
 const products = demoProducts;
