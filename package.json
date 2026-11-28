@@ -12,6 +12,14 @@
     "base-ui",
     "nextjs"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pichaporntarn/lab-ds.git"
+  },
+  "homepage": "https://github.com/pichaporntarn/lab-ds#readme",
+  "bugs": {
+    "url": "https://github.com/pichaporntarn/lab-ds/issues"
+  },
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "sideEffects": [
