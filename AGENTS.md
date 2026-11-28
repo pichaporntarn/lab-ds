@@ -22,7 +22,7 @@ The primary consumers are **Next.js App Router** apps, so every published module
 - **Storybook** (`@storybook/react-vite`, with the docs, a11y, vitest and mcp addons) in `apps/storybook`, for docs, playground and browser tests of each story
 - **Vitest** + React Testing Library (jsdom, globals enabled) for tests
 - **ESLint + Prettier** for lint and format (`prettier-plugin-tailwindcss` sorts classes in `cn()` calls and `@apply` rules)
-- **Manual releases** (no Changesets or semantic-release). Licensed MIT (`LICENSE`).
+- **Changesets** for versions and changelogs, with **manual npm publishing**. Pushes to `develop` produce beta snapshot tarballs in CI. See `RELEASING.md`. Licensed MIT (`LICENSE`).
 
 ## Commands
 
@@ -43,13 +43,11 @@ pnpm build-storybook    # static Storybook into apps/storybook/storybook-static/
 pnpm test:storybook     # run every story as a headless Chromium test (play functions, a11y)
 ```
 
-Release (manual, from a clean `main`). `prepublishOnly` runs lint, typecheck, test and build automatically:
+Releases follow `RELEASING.md`. A PR that changes `packages/ui` adds a changeset (`pnpm changeset`). Stable releases run `pnpm changeset version` on `main`, then `npm publish -w packages/ui`. Betas publish the CI-built snapshot tarball with `--tag beta`. Never publish a prerelease without `--tag beta`, and never publish on the user's behalf.
 
 ```bash
-npm publish -w packages/ui --dry-run            # builds, then lists exactly which files ship (dist/, package.json, README.md, LICENSE)
-npm version <patch|minor|major> -w packages/ui  # bumps packages/ui/package.json only; commit and tag it yourself
-npm publish -w packages/ui
-git push --follow-tags
+pnpm changeset                        # add a changeset for your change
+npm publish -w packages/ui --dry-run  # builds, then lists exactly which files ship (dist/, package.json, README.md, LICENSE)
 ```
 
 ## Architecture

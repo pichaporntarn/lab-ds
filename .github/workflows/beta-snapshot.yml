@@ -1,0 +1,116 @@
+name: Beta snapshot
+
+# Runs after CI passes on a push to develop. Builds a x.y.z-beta.N snapshot of
+# @tarnpcp/lab-ds from the commit CI tested and uploads the packed .tgz as an
+# artifact. Nothing is committed, pushed or published: see RELEASING.md for
+# the manual publish step.
+#
+# workflow_run only fires from workflow files on the default branch, so this
+# takes effect once it is merged to main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop]
+
+concurrency:
+  group: beta-snapshot
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    name: Build beta snapshot
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Check out the exact commit CI tested. No credentials are kept, so the
+      # snapshot version edits below cannot be pushed back.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Check for pending changesets
+        id: pending
+        run: |
+          count=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "::notice::No pending changesets on develop, skipping beta snapshot."
+          else
+            echo "Found $count pending changeset(s)."
+          fi
+
+      # Version comes from "packageManager" in package.json.
+      - if: steps.pending.outputs.count != '0'
+        uses: pnpm/action-setup@v4
+
+      - if: steps.pending.outputs.count != '0'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - if: steps.pending.outputs.count != '0'
+        name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Temporary, CI-only config change. The committed config keeps the
+      # defaults; this edit only lives in the runner's checkout.
+      - if: steps.pending.outputs.count != '0'
+        name: Configure snapshot version template
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = ".changeset/config.json";
+            const config = JSON.parse(fs.readFileSync(file, "utf8"));
+            config.snapshot = {
+              ...config.snapshot,
+              useCalculatedVersion: true,
+              prereleaseTemplate: "{tag}." + process.env.GITHUB_RUN_NUMBER,
+            };
+            fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+          '
+          cat .changeset/config.json
+
+      - if: steps.pending.outputs.count != '0'
+        name: Version snapshot
+        run: npx changeset version --snapshot beta
+
+      - if: steps.pending.outputs.count != '0'
+        name: Verify snapshot version
+        id: version
+        run: |
+          version=$(node -p 'require("./packages/ui/package.json").version')
+          expected="^[0-9]+\.[0-9]+\.[0-9]+-beta\.${GITHUB_RUN_NUMBER}$"
+          if ! [[ "$version" =~ $expected ]]; then
+            echo "::error::Snapshot version '$version' does not match x.y.z-beta.${GITHUB_RUN_NUMBER}"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "::notice::Beta snapshot version: $version"
+
+      - if: steps.pending.outputs.count != '0'
+        name: Build (JS + types + styles.css)
+        run: pnpm build
+
+      - if: steps.pending.outputs.count != '0'
+        name: Pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          pnpm --filter @tarnpcp/lab-ds pack --pack-destination "$RUNNER_TEMP/pack"
+          ls -l "$RUNNER_TEMP/pack"
+
+      - if: steps.pending.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-ds-${{ steps.version.outputs.version }}
+          path: ${{ runner.temp }}/pack/*.tgz
+          if-no-files-found: error
+          retention-days: 30

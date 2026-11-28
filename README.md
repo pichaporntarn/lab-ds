@@ -18,11 +18,7 @@ pnpm build       # builds packages/ui
 pnpm test
 ```
 
-Publish (from a clean `main`):
-
-```bash
-npm publish -w packages/ui
-```
+Add a changeset with `pnpm changeset` for any change to the package. Stable and beta releases are described in [RELEASING.md](./RELEASING.md). Beta builds install with `pnpm add @tarnpcp/lab-ds@beta`.
 
 See [AGENTS.md](./AGENTS.md) for all commands, architecture and conventions.
 
