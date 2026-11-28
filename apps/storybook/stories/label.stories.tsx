@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Checkbox, Input, Label, Switch } from "@tarnpcp/ui";
+import { Checkbox, Input, Label, Switch } from "@tarnpcp/lab-ds";
 import { expect, userEvent, within } from "storybook/test";
 
 const meta = {

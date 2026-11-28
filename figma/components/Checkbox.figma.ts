@@ -15,7 +15,7 @@ const state = instance.getEnum("State", {
 
 export default {
   example: figma.code`<Checkbox${checked ? " defaultChecked" : ""}${state === "disabled" ? " disabled" : ""}${state === "invalid" ? " aria-invalid" : ""} />`,
-  imports: ['import { Checkbox } from "@tarnpcp/ui"'],
+  imports: ['import { Checkbox } from "@tarnpcp/lab-ds"'],
   id: "checkbox",
   metadata: { nestable: true },
 };

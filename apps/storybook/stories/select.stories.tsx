@@ -10,7 +10,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@tarnpcp/ui";
+} from "@tarnpcp/lab-ds";
 import { expect, fn, screen, userEvent, within } from "storybook/test";
 
 const fruits = {

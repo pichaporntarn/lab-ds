@@ -5,7 +5,7 @@ import figma from "figma";
 
 export default {
   example: figma.code`<SelectSeparator />`,
-  imports: ['import { SelectSeparator } from "@tarnpcp/ui"'],
+  imports: ['import { SelectSeparator } from "@tarnpcp/lab-ds"'],
   id: "select-separator",
   metadata: { nestable: true },
 };

@@ -12,7 +12,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@tarnpcp/ui";
+} from "@tarnpcp/lab-ds";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 
 // Dialog props plus DialogContent's `showCloseButton`, so the corner × can be toggled from controls.

@@ -1,15 +1,17 @@
-# @tarnpcp/ui
+# @tarnpcp/lab-ds
 
 React + TypeScript design system based on [shadcn/ui](https://ui.shadcn.com), [Base UI](https://base-ui.com) and Tailwind CSS v4. It ships compiled: you install the package and import components, with one prebuilt stylesheet. It works in Next.js App Router, including Server Components.
+
+> Previously published as `@tarnpcp/ui`. If you installed that, switch to `@tarnpcp/lab-ds`: the components, exports and stylesheet are the same.
 
 ## Install
 
 ```bash
-pnpm add @tarnpcp/ui
+pnpm add @tarnpcp/lab-ds
 ```
 
 ```bash
-npm install @tarnpcp/ui
+npm install @tarnpcp/lab-ds
 ```
 
 Peer dependencies: `react` and `react-dom` 18 or 19. Your app doesn't need Tailwind CSS installed.
@@ -21,7 +23,7 @@ Import the stylesheet **once**, at the root of your app. Components get all thei
 Next.js App Router (`app/layout.tsx`):
 
 ```tsx
-import "@tarnpcp/ui/styles.css";
+import "@tarnpcp/lab-ds/styles.css";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -35,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 Vite or another React setup (`src/main.tsx`):
 
 ```tsx
-import "@tarnpcp/ui/styles.css";
+import "@tarnpcp/lab-ds/styles.css";
 ```
 
 `styles.css` contains Tailwind's base reset (preflight), the design tokens, and the component styles. Component rules sit in `@layer components`, so utility classes you pass through `className` override them.
@@ -56,7 +58,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@tarnpcp/ui";
+} from "@tarnpcp/lab-ds";
 
 export function EditProfile() {
   return (
@@ -108,10 +110,10 @@ Also exported: the `cn()` class helper (`clsx` + `tailwind-merge`), and the type
 Each component's usage guidelines (props, variants, do's and don'ts) ship with the package:
 
 ```
-node_modules/@tarnpcp/ui/dist/docs/<Component>.md
+node_modules/@tarnpcp/lab-ds/dist/docs/<Component>.md
 ```
 
-For example `node_modules/@tarnpcp/ui/dist/docs/Button.md`. Point your editor or AI coding agent at that folder.
+For example `node_modules/@tarnpcp/lab-ds/dist/docs/Button.md`. Point your editor or AI coding agent at that folder.
 
 ## Theming
 

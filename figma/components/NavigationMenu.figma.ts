@@ -48,7 +48,7 @@ export default {
   </NavigationMenuList>
 </NavigationMenu>`,
   imports: [
-    'import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@tarnpcp/ui"',
+    'import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@tarnpcp/lab-ds"',
   ],
   id: "navigation-menu",
   metadata: { nestable: false },

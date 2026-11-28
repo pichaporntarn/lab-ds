@@ -32,7 +32,7 @@ const example =
 
 export default {
   example,
-  imports: ['import { NavigationMenuLink } from "@tarnpcp/ui"'],
+  imports: ['import { NavigationMenuLink } from "@tarnpcp/lab-ds"'],
   id: "navigation-menu-link",
   metadata: { nestable: true, props: { kind: "link" } },
 };

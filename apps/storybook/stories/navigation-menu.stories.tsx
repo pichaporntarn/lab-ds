@@ -6,7 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@tarnpcp/ui";
+} from "@tarnpcp/lab-ds";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 
 const gettingStarted = [

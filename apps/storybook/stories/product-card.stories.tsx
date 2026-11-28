@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ProductCard, type ProductCardSize } from "@tarnpcp/ui";
+import { ProductCard, type ProductCardSize } from "@tarnpcp/lab-ds";
 import { useArgs } from "storybook/preview-api";
 import { expect, within } from "storybook/test";
 

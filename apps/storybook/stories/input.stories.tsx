@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Input, Label } from "@tarnpcp/ui";
+import { Input, Label } from "@tarnpcp/lab-ds";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 const types = ["text", "email", "password", "number", "search", "tel", "url", "file"] as const;

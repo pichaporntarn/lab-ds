@@ -1,4 +1,4 @@
-/* Entry for dist/styles.css. Consumers import "@tarnpcp/ui/styles.css" once. */
+/* Entry for dist/styles.css. Consumers import "@tarnpcp/lab-ds/styles.css" once. */
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 /* shadcn's custom variants (data-open, data-checked, ...) used by the component styles. */
