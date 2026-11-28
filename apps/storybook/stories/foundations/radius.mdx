@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import theme from "../../../../packages/ui/src/styles/theme.css?raw";
+import { RadiusTokens } from "./foundation-blocks";
+
+<Meta title="Foundations/Radius" />
+
+{/* Read from packages/ui/src/styles/theme.css at build time. Edit that file, not this page. */}
+
+# Radius
+
+Corner radius utilities, all derived from one variable. Button uses `rounded-4xl`, which makes it a pill at every size.
+
+<RadiusTokens css={theme} />

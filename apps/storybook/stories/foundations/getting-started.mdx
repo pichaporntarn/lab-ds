@@ -1,0 +1,97 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Getting started" />
+
+# Getting started
+
+`@tarnpcp/ui` ships compiled components plus one stylesheet. The stylesheet holds every component style and the design tokens, so an app only needs to import it once.
+
+## 1. Install
+
+```bash
+pnpm add @tarnpcp/ui
+```
+
+`react` and `react-dom` (18 or 19) are peer dependencies.
+
+## 2. Import the stylesheet once
+
+In a Next.js App Router app, import it in the root layout:
+
+```tsx
+// app/layout.tsx
+import "@tarnpcp/ui/styles.css";
+```
+
+Then use components anywhere:
+
+```tsx
+import { Button } from "@tarnpcp/ui";
+
+<Button>Save</Button>;
+```
+
+Components that need the browser are already marked `"use client"`, so they can be imported from Server Components.
+
+## 3. Load the fonts
+
+The library names its default families but never bundles font files. Load them in the app, ideally with `next/font`, and set the CSS variables the theme reads:
+
+| Variable            | Utility           | Default family                    |
+| ------------------- | ----------------- | --------------------------------- |
+| `--font-sans`       | `font-sans`       | Inter (body text, all components) |
+| `--font-heading`    | `font-heading`    | Poppins (headings)                |
+| `--font-thai`       | both of the above | IBM Plex Sans Thai (Thai text)    |
+| `--font-geist-mono` | `font-mono`       | system monospace                  |
+
+Inter and Poppins have no Thai glyphs. Both stacks list `--font-thai` next, so Thai text renders in IBM Plex Sans Thai while Latin text keeps Inter or Poppins.
+
+```tsx
+// app/layout.tsx
+import { IBM_Plex_Sans_Thai, Inter, Poppins } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-heading" });
+const thai = IBM_Plex_Sans_Thai({
+  subsets: ["thai"],
+  weight: ["400", "500", "600"],
+  variable: "--font-thai",
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${thai.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+If the app sets none of these variables, the theme still names Inter, Poppins and IBM Plex Sans Thai, and the browser falls back to system fonts unless those families are loaded some other way.
+
+## 4. Dark mode
+
+Add the `dark` class to an ancestor, usually `<html>`. Every token switches to its dark value; components need no props.
+
+```tsx
+<html className="dark">
+```
+
+## 5. Re-theme
+
+Components only use semantic tokens (`bg-primary`, `text-muted-foreground`), never raw palette colors. Override the variables after the library stylesheet to re-theme everything:
+
+```css
+/* app/globals.css, imported after @tarnpcp/ui/styles.css */
+:root {
+  --primary: oklch(0.55 0.2 260);
+  --primary-foreground: oklch(0.98 0 0);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.65 0.2 260);
+}
+```
+
+See [Colors](?path=/docs/foundations-colors--docs) and [Radius](?path=/docs/foundations-radius--docs) for every variable you can override. Renaming a token is a breaking change for the library, so token names are stable within a major version.

@@ -1,0 +1,83 @@
+/* Imported by src/styles/index.css, which supplies the theme, variants and layer order. */
+
+/* Rules live in the components layer so utilities passed through className always win. */
+@layer components {
+  .ui-product-card {
+    /* min-w-0: as a grid or flex child the card must not grow to fit its longest word. */
+    @apply flex min-w-0 flex-col gap-(--product-card-spacing) text-foreground [--product-card-spacing:--spacing(4)];
+  }
+
+  .ui-product-card-media {
+    @apply relative aspect-square overflow-hidden rounded-4xl bg-product-surface;
+  }
+
+  .ui-product-card-image {
+    /* Matches next/image `fill` in the app: the image covers the square media box. */
+    @apply absolute inset-0 size-full object-contain p-(--product-card-spacing) text-transparent;
+  }
+
+  /* Only rendered when the image fails to load (Chrome, Firefox): covers the broken-image
+     icon and alt text with the plain surface. text-transparent hides the alt text in Safari. */
+  .ui-product-card-image::after {
+    @apply absolute inset-0 bg-product-surface content-[''];
+  }
+
+  .ui-product-card-body {
+    /* flex-1 + the price's mt-auto keep prices on one line across a grid row. */
+    @apply flex flex-1 flex-col gap-1;
+  }
+
+  .ui-product-card-brand {
+    /* One line, always reserved (even when empty); the full name is in the title attribute. */
+    @apply h-lh truncate text-sm text-muted-foreground;
+  }
+
+  .ui-product-card-name {
+    /* Two lines at most; the full name is in the title attribute. */
+    @apply line-clamp-2 font-heading text-lg font-semibold wrap-anywhere;
+  }
+
+  .ui-product-card-price {
+    /* Never truncated or split: amounts get the room they need. */
+    @apply mt-auto text-base whitespace-nowrap;
+  }
+
+  /* Link states. The card is not interactive itself; wrapped in a link or button, the
+     image square shows keyboard focus, hover and press. The wrapper sets outline-none. */
+
+  .ui-product-card-media {
+    @apply transition-transform duration-100 ease-out motion-reduce:transition-none;
+  }
+
+  .ui-product-card-image {
+    @apply transition-transform duration-200 ease-out motion-reduce:transition-none;
+  }
+
+  :where(a:focus-visible, button:focus-visible) .ui-product-card-media {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  @media (hover: hover) {
+    :where(a:hover, button:hover) .ui-product-card-image {
+      @apply motion-safe:scale-105;
+    }
+  }
+
+  :where(a:active, button:active) .ui-product-card-media {
+    @apply motion-safe:scale-98;
+  }
+
+  /* Sizes */
+
+  .ui-product-card:where([data-size="sm"]) {
+    @apply [--product-card-spacing:--spacing(3)];
+  }
+
+  .ui-product-card:where([data-size="sm"]) .ui-product-card-name {
+    @apply text-base;
+  }
+
+  .ui-product-card:where([data-size="sm"]) .ui-product-card-price {
+    @apply text-sm;
+  }
+}

@@ -4,6 +4,16 @@ import "./storybook.css";
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          "Foundations",
+          ["Getting started", "Colors", "Typography", "Radius"],
+          "Overview",
+          "Components",
+        ],
+      },
+    },
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },

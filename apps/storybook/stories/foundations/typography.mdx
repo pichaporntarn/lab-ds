@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import theme from "../../../../packages/ui/src/styles/theme.css?raw";
+import { FontFamilies, FontWeights, TypeScale } from "./foundation-blocks";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+## Font families
+
+The app loads the fonts and sets the variables (see [Getting started](?path=/docs/foundations-getting-started--docs)). The values below are the theme mappings from `packages/ui/src/styles/theme.css`: an app variable wins, otherwise the default family is named.
+
+<FontFamilies css={theme} />
+
+## Weights
+
+Weights loaded in this Storybook. Components use **500 Medium** for labels (Button, Badge) and 400 for body text.
+
+<FontWeights css={theme} />
+
+## Type scale
+
+Tailwind's default text scale. Components use `text-sm` (14px) by default and `text-xs` (12px) at their smallest sizes.
+
+<TypeScale css={theme} />

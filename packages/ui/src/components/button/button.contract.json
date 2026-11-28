@@ -1,0 +1,298 @@
+{
+  "id": "ds.button",
+  "name": "Button",
+  "version": "0.0.0",
+  "status": "draft",
+  "description": "Triggers an action on the current page, such as submitting, saving, opening a dialog or deleting.",
+  "tokensContract": "./button.tokens.json",
+  "guidelines": "./Button.md",
+  "semantics": {
+    "element": "button",
+    "role": "button"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "description": "Visual prominence of the action.",
+      "type": { "enum": ["default", "outline", "secondary", "ghost", "destructive", "link"] },
+      "default": "default",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": {
+            "default": "default",
+            "outline": "outline",
+            "secondary": "secondary",
+            "ghost": "ghost",
+            "destructive": "destructive",
+            "link": "link"
+          }
+        },
+        "code": { "prop": "variant", "attribute": "data-variant" }
+      }
+    },
+    {
+      "name": "size",
+      "description": "Control density. xs to lg are text buttons; icon-* sizes are square, icon-only buttons.",
+      "type": { "enum": ["xs", "sm", "default", "lg", "icon-xs", "icon-sm", "icon", "icon-lg"] },
+      "default": "default",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Size",
+          "values": {
+            "xs": "xs",
+            "sm": "sm",
+            "default": "default",
+            "lg": "lg",
+            "icon-xs": "icon-xs",
+            "icon-sm": "icon-sm",
+            "icon": "icon",
+            "icon-lg": "icon-lg"
+          },
+          "componentSet": {
+            "xs": "button",
+            "sm": "button",
+            "default": "button",
+            "lg": "button",
+            "icon-xs": "buttonIcon",
+            "icon-sm": "buttonIcon",
+            "icon": "buttonIcon",
+            "icon-lg": "buttonIcon"
+          }
+        },
+        "code": { "prop": "size", "attribute": "data-size" }
+      }
+    },
+    {
+      "name": "disabled",
+      "description": "Prevents interaction and communicates unavailability. Also removes the button from the tab order unless focusableWhenDisabled is set.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": { "kind": "VARIANT", "property": "State", "values": { "true": "Disabled" } },
+        "code": { "prop": "disabled" }
+      }
+    },
+    {
+      "name": "focusableWhenDisabled",
+      "description": "Keeps a disabled button in the keyboard tab order, so a tooltip can explain why it is disabled.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "focusableWhenDisabled" }
+      }
+    },
+    {
+      "name": "aria-invalid",
+      "description": "Marks the action as invalid: red border and red focus ring on every variant.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": { "kind": "VARIANT", "property": "State", "values": { "true": "Invalid" } },
+        "code": { "prop": "aria-invalid" }
+      }
+    },
+    {
+      "name": "aria-expanded",
+      "description": "Set while the menu or popover the button opens is showing. outline, secondary and ghost keep their hover look.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "aria-expanded" }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Button label, optionally with an icon before or after it. Icon-only sizes take a single icon and need aria-label.",
+      "type": "text",
+      "default": "Button",
+      "bindings": {
+        "figma": { "kind": "TEXT", "property": "Label" },
+        "code": { "prop": "children" }
+      }
+    },
+    {
+      "name": "render",
+      "description": "Renders Button styling on another element, such as a link: render={<a href=\"…\" />}. Pair with nativeButton={false}.",
+      "type": "element",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "render" }
+      }
+    },
+    {
+      "name": "nativeButton",
+      "description": "Whether the rendered element is a native <button>. Set to false when render is a non-button element.",
+      "type": "boolean",
+      "default": true,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "nativeButton" }
+      }
+    }
+  ],
+  "states": ["hover", "focus-visible", "active", "disabled", "aria-invalid", "aria-expanded"],
+  "figmaStatePreviews": true,
+  "figmaStates": {
+    "property": "State",
+    "values": {
+      "Default": null,
+      "Hover": "hover",
+      "Focus": "focus-visible",
+      "Disabled": "disabled",
+      "Invalid": "aria-invalid"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "background-color": "{button.variant.{variant}.background}",
+        "color": "{button.variant.{variant}.foreground}",
+        "border-width": "{button.shared.border-width}",
+        "border-color": "{button.variant.{variant}.border-color}",
+        "border-radius": "{button.shared.radius}",
+        "height": "{button.size.{size}.height}",
+        "padding-inline": "{button.size.{size}.padding-inline}",
+        "gap": "{button.size.{size}.gap}",
+        "font-family": "{button.shared.font-family}",
+        "font-weight": "{button.shared.font-weight}",
+        "font-size": "{button.size.{size}.font-size}",
+        "line-height": "{button.size.{size}.line-height}",
+        "transition": "{button.shared.transition}"
+      },
+      "overrides": [
+        {
+          "when": { "prop": "size", "in": ["icon-xs", "icon-sm", "icon", "icon-lg"] },
+          "tokens": {
+            "width": "{button.size.{size}.box}",
+            "height": "{button.size.{size}.box}",
+            "padding-inline": null,
+            "gap": null,
+            "font-size": null,
+            "line-height": null
+          }
+        },
+        {
+          "when": {
+            "slot": "iconStart",
+            "present": true,
+            "prop": "size",
+            "in": ["xs", "sm", "default", "lg"]
+          },
+          "tokens": { "padding-inline-start": "{button.size.{size}.padding-inline-icon-side}" }
+        },
+        {
+          "when": {
+            "slot": "iconEnd",
+            "present": true,
+            "prop": "size",
+            "in": ["xs", "sm", "default", "lg"]
+          },
+          "tokens": { "padding-inline-end": "{button.size.{size}.padding-inline-icon-side}" }
+        }
+      ],
+      "states": {
+        "hover": {
+          "background-color": "{button.variant.{variant}.background-hover}",
+          "color": "{button.variant.{variant}.foreground-hover}",
+          "text-decoration": "{button.variant.{variant}.text-decoration-hover}"
+        },
+        "focus-visible": {
+          "border-color": "{button.variant.{variant}.focus-border-color}",
+          "ring-color": "{button.variant.{variant}.focus-ring-color}",
+          "ring-width": "{button.shared.focus.ring-width}"
+        },
+        "active": {
+          "translate-y": "{button.shared.pressed.translate-y}"
+        },
+        "disabled": {
+          "opacity": "{button.shared.disabled.opacity}",
+          "pointer-events": "none"
+        },
+        "aria-expanded": {
+          "background-color": "{button.variant.{variant}.background-expanded}",
+          "color": "{button.variant.{variant}.foreground-expanded}"
+        },
+        "aria-invalid": {
+          "border-color": "{button.shared.invalid.border-color}",
+          "ring-color": "{button.shared.invalid.ring-color}",
+          "ring-width": "{button.shared.invalid.ring-width}"
+        }
+      },
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center",
+        "justify": "center",
+        "wrap": "nowrap",
+        "shrink": 0
+      },
+      "parts": {
+        "iconStart": {
+          "description": "Optional icon before the label. Mark it data-icon=\"inline-start\" to tighten the start padding.",
+          "element": "svg",
+          "attributes": { "data-icon": "inline-start" },
+          "icon": { "size": "{button.size.{size}.icon-size}" },
+          "visibleWhen": { "figma": { "kind": "BOOLEAN", "property": "Icon start" } },
+          "content": { "figma": { "kind": "INSTANCE_SWAP", "property": "Start icon" } }
+        },
+        "label": {
+          "element": "text",
+          "content": { "prop": "children" },
+          "visibleWhen": { "prop": "size", "in": ["xs", "sm", "default", "lg"] }
+        },
+        "iconEnd": {
+          "description": "Optional icon after the label. Mark it data-icon=\"inline-end\" to tighten the end padding.",
+          "element": "svg",
+          "attributes": { "data-icon": "inline-end" },
+          "icon": { "size": "{button.size.{size}.icon-size}" },
+          "visibleWhen": { "figma": { "kind": "BOOLEAN", "property": "Icon end" } },
+          "content": { "figma": { "kind": "INSTANCE_SWAP", "property": "End icon" } }
+        },
+        "icon": {
+          "description": "The single icon of an icon-only button.",
+          "element": "svg",
+          "icon": { "size": "{button.size.{size}.icon-size}" },
+          "visibleWhen": { "prop": "size", "in": ["icon-xs", "icon-sm", "icon", "icon-lg"] },
+          "content": { "figma": { "kind": "INSTANCE_SWAP", "property": "Icon" } }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "minHitArea": 24,
+    "contrast": "AA",
+    "iconOnlyRequiresLabel": true
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": "bDLB7ejWUOgxOisXomMIow",
+      "componentSets": {
+        "button": { "nodeId": "6:722", "componentSetKey": null },
+        "buttonIcon": { "nodeId": "6:1083", "componentSetKey": null }
+      },
+      "codeConnect": ["figma/components/Button.figma.ts", "figma/components/ButtonIcon.figma.ts"]
+    },
+    "code": {
+      "importPath": "@tarnpcp/ui",
+      "export": "Button",
+      "source": "src/components/button/button.tsx",
+      "styles": "src/components/button/button.css",
+      "types": ["ButtonProps", "ButtonVariant", "ButtonSize"]
+    },
+    "storybook": {
+      "title": "Components/Button"
+    }
+  },
+  "todo": [
+    "Team rule on how many default (primary) buttons may appear in one view or group.",
+    "Confirm whether xs, icon-xs and icon-sm (24px and 32px) are acceptable touch targets on mobile; a11y.minHitArea currently records the smallest size (24px).",
+    "Fill in anchors.figma.componentSets.*.componentSetKey from the Figma file."
+  ]
+}

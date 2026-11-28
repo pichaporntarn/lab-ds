@@ -1,8 +1,8 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@your-scope/lab-ds": ["../../src/index.ts"]
+      "@tarnpcp/ui": ["../../packages/ui/src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },

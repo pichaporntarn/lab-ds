@@ -1,89 +1,36 @@
 {
-  "name": "@your-scope/lab-ds",
-  "version": "0.0.0",
-  "description": "React + TypeScript design system based on shadcn/ui and Tailwind CSS v4.",
+  "name": "lab-ds",
+  "private": true,
+  "description": "Workspace for @tarnpcp/ui (packages/ui) and its Storybook (apps/storybook).",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
-  "sideEffects": [
-    "**/*.css"
+  "workspaces": [
+    "packages/*",
+    "apps/*"
   ],
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    },
-    "./styles.css": "./dist/styles.css",
-    "./package.json": "./package.json"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "build": "pnpm clean && pnpm build:js && pnpm build:css",
-    "build:js": "tsup",
-    "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify",
-    "clean": "rm -rf dist",
-    "typecheck": "tsc --noEmit",
+    "build": "pnpm --filter @tarnpcp/ui build",
+    "typecheck": "pnpm --filter @tarnpcp/ui typecheck",
+    "test": "pnpm --filter @tarnpcp/ui test",
+    "test:watch": "pnpm --filter @tarnpcp/ui test:watch",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "test:watch": "vitest",
     "storybook": "pnpm --filter @lab-ds/storybook storybook",
     "build-storybook": "pnpm --filter @lab-ds/storybook build-storybook",
-    "test:storybook": "pnpm --filter @lab-ds/storybook test",
-    "prepublishOnly": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "@hugeicons/core-free-icons": "^4.4.0",
-    "@hugeicons/react": "^1.1.10",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.7.0"
+    "test:storybook": "pnpm --filter @lab-ds/storybook test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tailwindcss/cli": "^4.3.5",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.10",
     "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-storybook": "^10.6.7",
     "globals": "^17.14.0",
-    "jsdom": "^31.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0",
-    "shadcn": "^4.23.0",
-    "tailwindcss": "^4.3.5",
-    "tsup": "^9.0.0",
-    "tw-animate-css": "^1.4.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "typescript-eslint": "^8.72.2"
   }
 }
