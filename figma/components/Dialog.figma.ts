@@ -45,7 +45,7 @@ export default {
   </DialogContent>
 </Dialog>`,
   imports: [
-    'import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@your-scope/lab-ds"',
+    'import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@tarnpcp/ui"',
   ],
   id: "dialog",
   metadata: { nestable: false },

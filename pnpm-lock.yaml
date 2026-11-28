@@ -266,7 +266,7 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@your-scope/lab-ds':
+      '@tarnpcp/ui':
         specifier: workspace:*
         version: link:../..
       react:

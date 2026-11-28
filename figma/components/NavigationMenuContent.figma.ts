@@ -21,7 +21,7 @@ export default {
   <ul className="grid w-80 gap-1">${at(0)}${at(1)}${at(2)}${at(3)}${at(4)}${at(5)}${at(6)}${at(7)}
   </ul>
 </NavigationMenuContent>`,
-  imports: ['import { NavigationMenuContent } from "@your-scope/lab-ds"'],
+  imports: ['import { NavigationMenuContent } from "@tarnpcp/ui"'],
   id: "navigation-menu-content",
   metadata: { nestable: true },
 };

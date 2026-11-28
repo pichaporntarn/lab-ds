@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, Progress, ProgressLabel, ProgressValue } from "@your-scope/lab-ds";
+import { Button, Progress, ProgressLabel, ProgressValue } from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 
 const meta = {

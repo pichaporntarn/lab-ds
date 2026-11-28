@@ -6,7 +6,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, type ButtonSize, type ButtonVariant } from "@your-scope/lab-ds";
+import { Button, type ButtonSize, type ButtonVariant } from "@tarnpcp/ui";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 // Keep in sync with ButtonVariant / ButtonSize in src/components/button/button.tsx.

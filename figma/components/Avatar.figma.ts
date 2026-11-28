@@ -25,7 +25,7 @@ export default {
   }
 </Avatar>`,
   imports: [
-    'import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@your-scope/lab-ds"',
+    'import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@tarnpcp/ui"',
   ],
   id: "avatar",
   metadata: { nestable: true },

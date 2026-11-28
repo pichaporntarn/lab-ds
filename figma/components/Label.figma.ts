@@ -9,7 +9,7 @@ const text = instance.getString("Text");
 
 export default {
   example: figma.code`<Label htmlFor="TODO: control id">${text}</Label>`,
-  imports: ['import { Label } from "@your-scope/lab-ds"'],
+  imports: ['import { Label } from "@tarnpcp/ui"'],
   id: "label",
   metadata: { nestable: true },
 };

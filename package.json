@@ -1,14 +1,26 @@
 {
-  "name": "@your-scope/lab-ds",
-  "version": "0.0.0",
+  "name": "@tarnpcp/ui",
+  "version": "1.0.0",
   "description": "React + TypeScript design system based on shadcn/ui and Tailwind CSS v4.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "tailwindcss",
+    "shadcn",
+    "base-ui",
+    "nextjs"
+  ],
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "sideEffects": [
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "LICENSE",
+    "README.md"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -31,9 +43,10 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm clean && pnpm build:js && pnpm build:css",
+    "build": "pnpm clean && pnpm build:js && pnpm build:css && pnpm build:docs",
     "build:js": "tsup",
     "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify",
+    "build:docs": "mkdir -p dist/docs && cp src/components/*/*.md dist/docs/",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

@@ -22,8 +22,8 @@ export default {
 </Progress>`
     : figma.code`<Progress value={${value}} aria-label="${label}" />`,
   imports: showHeader
-    ? ['import { Progress, ProgressLabel, ProgressValue } from "@your-scope/lab-ds"']
-    : ['import { Progress } from "@your-scope/lab-ds"'],
+    ? ['import { Progress, ProgressLabel, ProgressValue } from "@tarnpcp/ui"']
+    : ['import { Progress } from "@tarnpcp/ui"'],
   id: "progress",
   metadata: { nestable: true },
 };

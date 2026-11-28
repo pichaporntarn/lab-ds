@@ -9,7 +9,7 @@ const count = instance.getString("Count");
 
 export default {
   example: figma.code`<AvatarGroupCount>${count}</AvatarGroupCount>`,
-  imports: ['import { AvatarGroupCount } from "@your-scope/lab-ds"'],
+  imports: ['import { AvatarGroupCount } from "@tarnpcp/ui"'],
   id: "avatar-group-count",
   metadata: { nestable: true },
 };

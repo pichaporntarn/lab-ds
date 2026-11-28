@@ -1,7 +1,7 @@
 import { Alert02Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Badge, type BadgeVariant } from "@your-scope/lab-ds";
+import { Badge, type BadgeVariant } from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 
 // Keep in sync with BadgeVariant in src/components/badge/badge.tsx.

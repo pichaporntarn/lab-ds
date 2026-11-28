@@ -19,7 +19,7 @@ const value = text
 
 export default {
   example: figma.code`<SelectItem value="${value}"${state === "disabled" ? " disabled" : ""}>${text}</SelectItem>`,
-  imports: ['import { SelectItem } from "@your-scope/lab-ds"'],
+  imports: ['import { SelectItem } from "@tarnpcp/ui"'],
   id: "select-item",
   metadata: { nestable: true },
 };

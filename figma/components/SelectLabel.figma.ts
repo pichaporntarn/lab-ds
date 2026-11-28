@@ -8,7 +8,7 @@ const text = instance.getString("Text");
 
 export default {
   example: figma.code`<SelectLabel>${text}</SelectLabel>`,
-  imports: ['import { SelectLabel } from "@your-scope/lab-ds"'],
+  imports: ['import { SelectLabel } from "@tarnpcp/ui"'],
   id: "select-label",
   metadata: { nestable: true },
 };

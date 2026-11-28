@@ -9,7 +9,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
   type AvatarSize,
-} from "@your-scope/lab-ds";
+} from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 
 // Keep in sync with AvatarSize in src/components/avatar/avatar.tsx.

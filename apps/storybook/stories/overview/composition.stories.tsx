@@ -45,7 +45,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@your-scope/lab-ds";
+} from "@tarnpcp/ui";
 import { expect, within } from "storybook/test";
 import { demoProducts } from "../fixtures/product-card";
 

@@ -19,7 +19,7 @@ const config: StorybookConfig = {
     viteConfig.plugins = [...(viteConfig.plugins ?? []), tailwindcss()];
     viteConfig.resolve ??= {};
     viteConfig.resolve.alias = [
-      { find: /^@your-scope\/lab-ds$/, replacement: `${libSrc}index.ts` },
+      { find: /^@tarnpcp\/ui$/, replacement: `${libSrc}index.ts` },
     ];
     return viteConfig;
   },

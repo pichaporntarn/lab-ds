@@ -31,7 +31,7 @@ const separatorCode =
 export default {
   example: figma.code`<SelectContent>${group("Select Group 1")}${separatorCode}${group("Select Group 2")}
 </SelectContent>`,
-  imports: ['import { SelectContent, SelectGroup } from "@your-scope/lab-ds"'],
+  imports: ['import { SelectContent, SelectGroup } from "@tarnpcp/ui"'],
   id: "select-content",
   metadata: { nestable: true },
 };

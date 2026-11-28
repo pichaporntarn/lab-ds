@@ -4,12 +4,12 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Getting started
 
-`@your-scope/lab-ds` ships compiled components plus one stylesheet. The stylesheet holds every component style and the design tokens, so an app only needs to import it once.
+`@tarnpcp/ui` ships compiled components plus one stylesheet. The stylesheet holds every component style and the design tokens, so an app only needs to import it once.
 
 ## 1. Install
 
 ```bash
-pnpm add @your-scope/lab-ds
+pnpm add @tarnpcp/ui
 ```
 
 `react` and `react-dom` (18 or 19) are peer dependencies.
@@ -20,13 +20,13 @@ In a Next.js App Router app, import it in the root layout:
 
 ```tsx
 // app/layout.tsx
-import "@your-scope/lab-ds/styles.css";
+import "@tarnpcp/ui/styles.css";
 ```
 
 Then use components anywhere:
 
 ```tsx
-import { Button } from "@your-scope/lab-ds";
+import { Button } from "@tarnpcp/ui";
 
 <Button>Save</Button>;
 ```
@@ -82,7 +82,7 @@ Add the `dark` class to an ancestor, usually `<html>`. Every token switches to i
 Components only use semantic tokens (`bg-primary`, `text-muted-foreground`), never raw palette colors. Override the variables after the library stylesheet to re-theme everything:
 
 ```css
-/* app/globals.css, imported after @your-scope/lab-ds/styles.css */
+/* app/globals.css, imported after @tarnpcp/ui/styles.css */
 :root {
   --primary: oklch(0.55 0.2 260);
   --primary-foreground: oklch(0.98 0 0);

@@ -16,7 +16,7 @@ const state = instance.getEnum("State", {
 
 export default {
   example: figma.code`<NavigationMenuTrigger${state === "disabled" ? " disabled" : ""}>${label}</NavigationMenuTrigger>`,
-  imports: ['import { NavigationMenuTrigger } from "@your-scope/lab-ds"'],
+  imports: ['import { NavigationMenuTrigger } from "@tarnpcp/ui"'],
   id: "navigation-menu-trigger",
   // Read by the Navigation Menu template to place the panel under the open trigger.
   metadata: { nestable: true, props: { kind: "trigger", open: state === "open" } },

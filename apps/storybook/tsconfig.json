@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@your-scope/lab-ds": ["../../src/index.ts"]
+      "@tarnpcp/ui": ["../../src/index.ts"]
     },
     "types": ["node", "vitest/globals"]
   },

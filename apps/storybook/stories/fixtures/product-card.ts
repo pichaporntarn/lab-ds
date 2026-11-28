@@ -1,4 +1,4 @@
-import type { ProductCardProps } from "@your-scope/lab-ds";
+import type { ProductCardProps } from "@tarnpcp/ui";
 
 type ProductFixture = Pick<
   ProductCardProps,
