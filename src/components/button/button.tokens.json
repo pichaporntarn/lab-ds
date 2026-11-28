@@ -140,9 +140,9 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{color.primary-foreground}",
-            "css": "var(--primary-foreground)",
-            "source": "text-primary-foreground"
+            "$value": "{color.foreground}",
+            "css": "var(--foreground)",
+            "source": "text-foreground"
           },
           "border-color": {
             "$type": "color",
@@ -160,7 +160,7 @@
           "foreground-hover": {
             "$type": "color",
             "$value": "{button.variant.default.foreground}",
-            "css": "var(--primary-foreground)",
+            "css": "var(--foreground)",
             "source": "(same as foreground)"
           },
           "background-expanded": {
@@ -172,7 +172,7 @@
           "foreground-expanded": {
             "$type": "color",
             "$value": "{button.variant.default.foreground}",
-            "css": "var(--primary-foreground)",
+            "css": "var(--foreground)",
             "source": "(same as foreground)"
           },
           "focus-border-color": {
@@ -513,8 +513,9 @@
           "foreground": {
             "$type": "color",
             "$value": "{color.primary}",
-            "css": "var(--primary)",
-            "source": "text-primary"
+            "css": "color-mix(in oklab, var(--primary), var(--foreground) 30%)",
+            "source": "text-[color-mix(in_oklab,var(--primary),var(--foreground)_30%)]",
+            "note": "Plain --primary is under 4.5:1 as text in both modes; the mix moves it toward --foreground."
           },
           "border-color": {
             "$type": "color",
@@ -531,7 +532,7 @@
           "foreground-hover": {
             "$type": "color",
             "$value": "{button.variant.link.foreground}",
-            "css": "var(--primary)",
+            "css": "color-mix(in oklab, var(--primary), var(--foreground) 30%)",
             "source": "(same as foreground)"
           },
           "background-expanded": {
@@ -543,7 +544,7 @@
           "foreground-expanded": {
             "$type": "color",
             "$value": "{button.variant.link.foreground}",
-            "css": "var(--primary)",
+            "css": "color-mix(in oklab, var(--primary), var(--foreground) 30%)",
             "source": "(same as foreground)"
           },
           "focus-border-color": {

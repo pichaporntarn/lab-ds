@@ -50,15 +50,14 @@ Every switch needs a visible label that names the setting, not the state ("Email
 
 ## Tokens used
 
-| Token                  | Where it's used               |
-| ---------------------- | ----------------------------- |
-| `--input`              | Track fill when off (90%)     |
-| `--primary`            | Track fill and border when on |
-| `--background`         | Thumb (light mode)            |
-| `--foreground`         | Thumb when off (dark mode)    |
-| `--primary-foreground` | Thumb when on (dark mode)     |
-| `--destructive`        | Invalid border and ring       |
-| `--ring`               | Focus border and ring (30%)   |
+| Token           | Where it's used               |
+| --------------- | ----------------------------- |
+| `--input`       | Track fill when off (90%)     |
+| `--primary`     | Track fill and border when on |
+| `--background`  | Thumb (light mode)            |
+| `--foreground`  | Thumb (dark mode)             |
+| `--destructive` | Invalid border and ring       |
+| `--ring`        | Focus border and ring (30%)   |
 
 Track and thumb are full pills; they don't use `--radius`.
 

@@ -78,14 +78,13 @@ Colors are semantic tokens from the theme; changing a token re-themes every butt
 
 | Token                    | Where it's used                                                                                                      |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `--primary`              | `default` fill (80% on hover); `link` text                                                                           |
-| `--primary-foreground`   | `default` text                                                                                                       |
+| `--primary`              | `default` fill (80% on hover); `link` text, mixed with 30% `--foreground` so it reaches 4.5:1 in both modes          |
 | `--secondary`            | `secondary` fill; on hover it is mixed with 5% `--foreground`                                                        |
 | `--secondary-foreground` | `secondary` text                                                                                                     |
 | `--background`           | `outline` fill (light mode)                                                                                          |
 | `--border`               | `outline` border                                                                                                     |
 | `--muted`                | Hover and expanded fill for `outline` and `ghost` (`ghost` uses 50% in dark mode)                                    |
-| `--foreground`           | Hover and expanded text for `outline` and `ghost`                                                                    |
+| `--foreground`           | `default` text; hover and expanded text for `outline` and `ghost`                                                    |
 | `--input`                | `outline` hover fill in dark mode (30%)                                                                              |
 | `--destructive`          | `destructive` text and tinted fill (10% light, 20% dark; deeper on hover); red border and ring for the invalid state |
 | `--ring`                 | Keyboard focus border and ring (ring at 30%)                                                                         |

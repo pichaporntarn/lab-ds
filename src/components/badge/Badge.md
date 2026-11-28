@@ -49,20 +49,20 @@ A Badge can hold an icon before or after its text; icons are 12px. Put `data-ico
 
 ## Tokens used
 
-| Token                    | Where it's used                                                   |
-| ------------------------ | ----------------------------------------------------------------- |
-| `--primary`              | `default` fill (80% on link hover); `link` text                   |
-| `--primary-foreground`   | `default` text                                                    |
-| `--secondary`            | `secondary` fill                                                  |
-| `--secondary-foreground` | `secondary` text                                                  |
-| `--destructive`          | `destructive` text and tint (10% light, 20% dark); invalid border |
-| `--success`              | `success` text and tint (10% light, 20% dark)                     |
-| `--border`               | `outline` border                                                  |
-| `--foreground`           | `outline` text                                                    |
-| `--muted`                | Hover fill for `ghost` and linked `outline`                       |
-| `--muted-foreground`     | Hover text for `ghost` and linked `outline`                       |
-| `--ring`                 | Focus border and ring                                             |
-| `--radius`               | Corner radius: 2.2 × `--radius`, which makes the badge a pill     |
+| Token                    | Where it's used                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `--primary`              | `default` fill (80% on link hover); `link` text, mixed with 30% `--foreground` for 4.5:1 |
+| `--primary-foreground`   | `default` text                                                                           |
+| `--secondary`            | `secondary` fill                                                                         |
+| `--secondary-foreground` | `secondary` text                                                                         |
+| `--destructive`          | `destructive` text and tint (10% light, 20% dark); invalid border                        |
+| `--success`              | `success` text and tint (10% light, 20% dark)                                            |
+| `--border`               | `outline` border                                                                         |
+| `--foreground`           | `outline` text                                                                           |
+| `--muted`                | Hover fill for `ghost` and linked `outline`                                              |
+| `--muted-foreground`     | Hover text for `ghost` and linked `outline`                                              |
+| `--ring`                 | Focus border and ring                                                                    |
+| `--radius`               | Corner radius: 2.2 × `--radius`, which makes the badge a pill                            |
 
 ## Example
 

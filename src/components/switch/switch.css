@@ -15,7 +15,7 @@
   .ui-switch-thumb {
     @apply pointer-events-none block rounded-full bg-background shadow-sm ring-0 transition-transform not-dark:bg-clip-padding;
     @apply data-checked:translate-x-[calc(100%-8px)] data-unchecked:translate-x-0;
-    @apply dark:data-checked:bg-primary-foreground dark:data-unchecked:bg-foreground;
+    @apply dark:bg-foreground;
   }
 
   .ui-switch[data-size="default"] .ui-switch-thumb {

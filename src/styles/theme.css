@@ -4,6 +4,12 @@
  * (bg-primary, text-muted-foreground). Consumers re-theme by overriding these
  * variables. Renaming a token is a breaking change.
  *
+ * Exception: the primary brand color is our own, not week-1-lab's: #F27A4C (light) and
+ * #C24D24 (dark). Text on it matches --foreground: dark in light mode (6.86:1) and
+ * white in dark mode (4.62:1); white on #F27A4C would only reach 2.74:1. The dark
+ * orange is as light as white text allows, so it is too dark for text on the dark
+ * background: links mix it with --foreground instead (see button.css).
+ *
  * Fonts are not loaded here. The defaults are Inter (body) and Poppins (headings),
  * with IBM Plex Sans Thai for Thai text in both: the consuming app loads them, ideally
  * with next/font setting --font-sans, --font-heading and --font-thai. If the app sets none, the family names below are used and
@@ -70,8 +76,8 @@
   --card-foreground: oklch(0.148 0.004 228.8);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.148 0.004 228.8);
-  --primary: oklch(0.525 0.223 3.958);
-  --primary-foreground: oklch(0.971 0.014 343.198);
+  --primary: oklch(0.709 0.16 40.947); /* #F27A4C */
+  --primary-foreground: oklch(0.148 0.004 228.8);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.963 0.002 197.1);
@@ -94,8 +100,8 @@
   --radius: 0.875rem;
   --sidebar: oklch(0.987 0.002 197.1);
   --sidebar-foreground: oklch(0.148 0.004 228.8);
-  --sidebar-primary: oklch(0.592 0.249 0.584);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+  --sidebar-primary: oklch(0.709 0.16 40.947); /* #F27A4C */
+  --sidebar-primary-foreground: oklch(0.148 0.004 228.8);
   --sidebar-accent: oklch(0.963 0.002 197.1);
   --sidebar-accent-foreground: oklch(0.218 0.008 223.9);
   --sidebar-border: oklch(0.925 0.005 214.3);
@@ -109,8 +115,8 @@
   --card-foreground: oklch(0.987 0.002 197.1);
   --popover: oklch(0.218 0.008 223.9);
   --popover-foreground: oklch(0.987 0.002 197.1);
-  --primary: oklch(0.459 0.187 3.815);
-  --primary-foreground: oklch(0.971 0.014 343.198);
+  --primary: oklch(0.57 0.159 38.591); /* #C24D24 */
+  --primary-foreground: oklch(0.987 0.002 197.1);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.275 0.011 216.9);
@@ -131,8 +137,8 @@
   --chart-5: oklch(0.437 0.078 188.216);
   --sidebar: oklch(0.218 0.008 223.9);
   --sidebar-foreground: oklch(0.987 0.002 197.1);
-  --sidebar-primary: oklch(0.656 0.241 354.308);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+  --sidebar-primary: oklch(0.57 0.159 38.591); /* #C24D24 */
+  --sidebar-primary-foreground: oklch(0.987 0.002 197.1);
   --sidebar-accent: oklch(0.275 0.011 216.9);
   --sidebar-accent-foreground: oklch(0.987 0.002 197.1);
   --sidebar-border: oklch(1 0 0 / 10%);

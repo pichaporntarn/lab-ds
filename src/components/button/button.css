@@ -17,7 +17,7 @@
   /* Variants */
 
   .ui-button:where([data-variant="default"]) {
-    @apply bg-primary text-primary-foreground hover:bg-primary/80;
+    @apply bg-primary text-foreground hover:bg-primary/80;
   }
 
   .ui-button:where([data-variant="outline"]) {
@@ -37,7 +37,10 @@
   }
 
   .ui-button:where([data-variant="link"]) {
-    @apply text-primary underline-offset-4 hover:underline;
+    /* Plain --primary fails as text: 2.74:1 on white, and the dark-mode orange is dark enough
+       for white button text, so too dark for the page. Mixing in 30% of --foreground keeps
+       the hue and moves it toward the text color: 5.28:1 light, 6.95:1 dark. */
+    @apply text-[color-mix(in_oklab,var(--primary),var(--foreground)_30%)] underline-offset-4 hover:underline;
   }
 
   /* Sizes */
