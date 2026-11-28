@@ -21,7 +21,7 @@ export default {
   example: figma.code`<SelectTrigger${size !== "default" ? ` size="${size}"` : ""}${state === "invalid" ? " aria-invalid" : ""}>
   <SelectValue${showsPlaceholder ? ` placeholder="${text}"` : ""} />
 </SelectTrigger>`,
-  imports: ['import { SelectTrigger, SelectValue } from "@tarnpcp/ui"'],
+  imports: ['import { SelectTrigger, SelectValue } from "@tarnpcp/lab-ds"'],
   id: "select-trigger",
   metadata: { nestable: true },
 };

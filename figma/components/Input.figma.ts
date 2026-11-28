@@ -18,7 +18,7 @@ const showsPlaceholder = state === "placeholder" || state === "disabled";
 
 export default {
   example: figma.code`<Input${showsPlaceholder ? ` placeholder="${value}"` : ` defaultValue="${value}"`}${state === "disabled" ? " disabled" : ""}${state === "invalid" ? " aria-invalid" : ""} />`,
-  imports: ['import { Input } from "@tarnpcp/ui"'],
+  imports: ['import { Input } from "@tarnpcp/lab-ds"'],
   id: "input",
   metadata: { nestable: true },
 };

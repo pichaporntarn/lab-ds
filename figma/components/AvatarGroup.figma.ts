@@ -17,7 +17,7 @@ const child = (i) => {
 export default {
   example: figma.code`<AvatarGroup>${child(0)}${child(1)}${child(2)}${child(3)}${child(4)}${child(5)}
 </AvatarGroup>`,
-  imports: ['import { AvatarGroup } from "@tarnpcp/ui"'],
+  imports: ['import { AvatarGroup } from "@tarnpcp/lab-ds"'],
   id: "avatar-group",
   metadata: { nestable: true },
 };

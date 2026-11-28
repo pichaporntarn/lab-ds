@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@tarnpcp/ui": "workspace:*",
+    "@tarnpcp/lab-ds": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

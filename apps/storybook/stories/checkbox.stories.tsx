@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Checkbox, Label } from "@tarnpcp/ui";
+import { Checkbox, Label } from "@tarnpcp/lab-ds";
 import { expect, fn, userEvent, within } from "storybook/test";
 
 const meta = {

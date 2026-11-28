@@ -6,7 +6,7 @@ import figma from "figma";
 // DialogContent already renders this overlay; use it directly only in a custom portal.
 export default {
   example: figma.code`<DialogOverlay />`,
-  imports: ['import { DialogOverlay } from "@tarnpcp/ui"'],
+  imports: ['import { DialogOverlay } from "@tarnpcp/lab-ds"'],
   id: "dialog-overlay",
   metadata: { nestable: true },
 };

@@ -16,7 +16,7 @@ const state = instance.getEnum("State", {
 
 export default {
   example: figma.code`<Switch${size !== "default" ? ` size="${size}"` : ""}${checked ? " defaultChecked" : ""}${state === "disabled" ? " disabled" : ""}${state === "invalid" ? " aria-invalid" : ""} />`,
-  imports: ['import { Switch } from "@tarnpcp/ui"'],
+  imports: ['import { Switch } from "@tarnpcp/lab-ds"'],
   id: "switch",
   metadata: { nestable: true },
 };

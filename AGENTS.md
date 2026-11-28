@@ -4,11 +4,11 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 ## What this is
 
-`@tarnpcp/ui` is a public React + TypeScript design system published to npm as a **compiled package**. Components come from the `week-1-lab` Next.js app and are based on [shadcn/ui](https://ui.shadcn.com)'s `base-luma` style: **Base UI** primitives (`@base-ui/react`), **Hugeicons**, and Tailwind CSS v4 written as `@apply` in per-component CSS files. Unlike shadcn, consumers do not copy source. They install the package and import components:
+`@tarnpcp/lab-ds` is a public React + TypeScript design system published to npm as a **compiled package**. Components come from the `week-1-lab` Next.js app and are based on [shadcn/ui](https://ui.shadcn.com)'s `base-luma` style: **Base UI** primitives (`@base-ui/react`), **Hugeicons**, and Tailwind CSS v4 written as `@apply` in per-component CSS files. Unlike shadcn, consumers do not copy source. They install the package and import components:
 
 ```tsx
-import { Button } from "@tarnpcp/ui";
-import "@tarnpcp/ui/styles.css"; // once, e.g. in the Next.js root layout
+import { Button } from "@tarnpcp/lab-ds";
+import "@tarnpcp/lab-ds/styles.css"; // once, e.g. in the Next.js root layout
 ```
 
 The primary consumers are **Next.js App Router** apps, so every published module must work in React Server Components (see "RSC safety" below).
@@ -26,7 +26,7 @@ The primary consumers are **Next.js App Router** apps, so every published module
 
 ## Commands
 
-Run these from the repo root. `build`, `typecheck` and `test` forward to `packages/ui` with `pnpm --filter @tarnpcp/ui`.
+Run these from the repo root. `build`, `typecheck` and `test` forward to `packages/ui` with `pnpm --filter @tarnpcp/lab-ds`.
 
 ```bash
 pnpm install
@@ -37,8 +37,8 @@ pnpm lint               # eslint .
 pnpm format             # prettier --write .
 pnpm test               # vitest run
 pnpm test:watch         # vitest
-pnpm --filter @tarnpcp/ui exec vitest run src/components/button/button.test.tsx   # single file
-pnpm --filter @tarnpcp/ui exec vitest run -t "applies variant and size"            # single test by name
+pnpm --filter @tarnpcp/lab-ds exec vitest run src/components/button/button.test.tsx   # single file
+pnpm --filter @tarnpcp/lab-ds exec vitest run -t "applies variant and size"            # single test by name
 pnpm build-storybook    # static Storybook into apps/storybook/storybook-static/
 pnpm test:storybook     # run every story as a headless Chromium test (play functions, a11y)
 ```
@@ -59,7 +59,7 @@ Paths in the rest of this file that start with `src/`, `dist/` or a config file 
 ```
 package.json               # private workspace root: lint/format tooling, workspaces, forwarding scripts
 tsconfig.base.json         # shared compiler options, extended by packages/ui and apps/storybook
-packages/ui/               # @tarnpcp/ui, the published package
+packages/ui/               # @tarnpcp/lab-ds, the published package
   package.json             # name, version, exports, dependencies, build scripts
   README.md, LICENSE       # shipped to npm
   tsup.config.ts, vitest.config.ts, tsconfig.json, components.json
@@ -78,7 +78,7 @@ src/                       # = packages/ui/src/
     theme.css              # design tokens: CSS variables + @theme mapping, light/dark
   test/setup.ts            # jest-dom matchers; excluded from the build
 apps/storybook/             # private workspace app, never published
-  .storybook/main.ts       # aliases @tarnpcp/ui to packages/ui/src/index.ts so edits hot-reload without a build
+  .storybook/main.ts       # aliases @tarnpcp/lab-ds to packages/ui/src/index.ts so edits hot-reload without a build
   .storybook/storybook.css # imports packages/ui/src/styles/index.css and adds @source for the stories
   stories/<name>.stories.tsx
   stories/guidelines/<name>.mdx  # renders packages/ui/src/components/<name>/<Name>.md as a "Guidelines" docs page
@@ -124,7 +124,7 @@ Before building or reviewing UI, read the `.md` doc beside each component in `pa
 
 The `.md` file is the only source of truth. Storybook shows each one as a **Guidelines** page under its component (`Components/<Name>/Guidelines`). The page is a small MDX file in `apps/storybook/stories/guidelines/<name>.mdx` that imports the `.md` with `?raw` and renders it with the docs `Markdown` block. Edit the `.md`, never the MDX. A component with a stories file attaches its page with `<Meta of={Stories} name="Guidelines" />`; one without uses `<Meta title="Components/<Name>/Guidelines" />`.
 
-`pnpm build` also copies every `src/components/*/<Name>.md` to `dist/docs/`, so the published package carries the docs at `node_modules/@tarnpcp/ui/dist/docs/<Name>.md`. They are files on disk only, not a `package.json` export.
+`pnpm build` also copies every `src/components/*/<Name>.md` to `dist/docs/`, so the published package carries the docs at `node_modules/@tarnpcp/lab-ds/dist/docs/<Name>.md`. They are files on disk only, not a `package.json` export.
 
 ## Conventions
 
@@ -132,7 +132,7 @@ The `.md` file is the only source of truth. Storybook shows each one as a **Guid
   - Rewrite `@/` path aliases to **relative imports**. tsup doesn't rewrite TS path aliases, so they break in the published output. (The `@/*` path in `packages/ui/tsconfig.json` exists only so the shadcn CLI knows where to write files. ESLint rejects `@/` imports.)
   - Move its Tailwind classes into `<name>.css` and add the `@import` line to `src/styles/index.css`.
   - Move it into `src/components/<name>/`, add `"use client"` if needed, and export it from `src/index.ts`.
-  - Add a test, and a story in `apps/storybook/stories/<name>.stories.tsx`. Stories import from `@tarnpcp/ui`, like a consumer, and cover every prop and state (see the Button story).
+  - Add a test, and a story in `apps/storybook/stories/<name>.stories.tsx`. Stories import from `@tarnpcp/lab-ds`, like a consumer, and cover every prop and state (see the Button story).
   - Write `src/components/<name>/<Name>.md` (copy the sections of `Button.md`; mark undecided team rules as `TODO`) and add its Guidelines page in `apps/storybook/stories/guidelines/<name>.mdx`.
 - Add `data-slot="<name>"` on the root and spread `...props` onto it. Merge `className` with `cn("ui-<name>", className)` so consumer classes apply (the Button test checks this).
 - Export each component's props, size and variant types (`ButtonProps`, `ButtonSize`, `ButtonVariant`) alongside it.

@@ -34,7 +34,7 @@ export default {
   example: figma.code`<Button${variant !== "default" ? ` variant="${variant}"` : ""} size="${size}" aria-label="TODO: describe action"${state === "disabled" ? " disabled" : ""}${state === "invalid" ? " aria-invalid" : ""}>
   ${iconCode ?? ""}
 </Button>`,
-  imports: ['import { Button } from "@tarnpcp/ui"'],
+  imports: ['import { Button } from "@tarnpcp/lab-ds"'],
   id: "button-icon",
   metadata: { nestable: true },
 };

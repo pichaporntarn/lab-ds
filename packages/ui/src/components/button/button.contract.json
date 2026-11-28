@@ -280,7 +280,7 @@
       "codeConnect": ["figma/components/Button.figma.ts", "figma/components/ButtonIcon.figma.ts"]
     },
     "code": {
-      "importPath": "@tarnpcp/ui",
+      "importPath": "@tarnpcp/lab-ds",
       "export": "Button",
       "source": "src/components/button/button.tsx",
       "styles": "src/components/button/button.css",

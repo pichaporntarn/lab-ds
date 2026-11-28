@@ -1,7 +1,7 @@
 {
   "name": "lab-ds",
   "private": true,
-  "description": "Workspace for @tarnpcp/ui (packages/ui) and its Storybook (apps/storybook).",
+  "description": "Workspace for @tarnpcp/lab-ds (packages/ui) and its Storybook (apps/storybook).",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "workspaces": [
@@ -9,10 +9,10 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "pnpm --filter @tarnpcp/ui build",
-    "typecheck": "pnpm --filter @tarnpcp/ui typecheck",
-    "test": "pnpm --filter @tarnpcp/ui test",
-    "test:watch": "pnpm --filter @tarnpcp/ui test:watch",
+    "build": "pnpm --filter @tarnpcp/lab-ds build",
+    "typecheck": "pnpm --filter @tarnpcp/lab-ds typecheck",
+    "test": "pnpm --filter @tarnpcp/lab-ds test",
+    "test:watch": "pnpm --filter @tarnpcp/lab-ds test:watch",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

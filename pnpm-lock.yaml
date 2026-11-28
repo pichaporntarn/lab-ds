@@ -202,7 +202,7 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@tarnpcp/ui':
+      '@tarnpcp/lab-ds':
         specifier: workspace:*
         version: link:../../packages/ui
       react:

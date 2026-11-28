@@ -23,7 +23,7 @@ export default {
       : ""
   }
 />`,
-  imports: ['import { ProductCard } from "@tarnpcp/ui"'],
+  imports: ['import { ProductCard } from "@tarnpcp/lab-ds"'],
   id: "product-card",
   metadata: { nestable: true },
 };

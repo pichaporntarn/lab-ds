@@ -24,7 +24,7 @@ export default {
       : ""
   }
 </Avatar>`,
-  imports: ['import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@tarnpcp/ui"'],
+  imports: ['import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@tarnpcp/lab-ds"'],
   id: "avatar",
   metadata: { nestable: true },
 };

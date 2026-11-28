@@ -30,7 +30,7 @@ export default {
   example: figma.code`<Badge${variant !== "default" ? ` variant="${variant}"` : ""}>
   ${startIcon ?? ""}${label}${endIcon ?? ""}
 </Badge>`,
-  imports: ['import { Badge } from "@tarnpcp/ui"'],
+  imports: ['import { Badge } from "@tarnpcp/lab-ds"'],
   id: "badge",
   metadata: { nestable: true },
 };
